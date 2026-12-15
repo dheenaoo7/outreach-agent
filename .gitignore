@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Local secrets & runtime configuration
+config.yaml
+.env
+.env.*
+!.env.example
+state/
+allrows.json
+oauth_state.json
+oauth_secret.txt
+*.bak
+*.bak-*
+*.pdf
+
+# OS / Editor artifacts
+.DS_Store
+._*
+.vscode/
+.idea/
