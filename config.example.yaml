@@ -1,0 +1,50 @@
+# Outreach runner configuration. Copy to config.yaml and fill in your values.
+enabled: true
+timezone: UTC
+tz_label: UTC
+cdp: http://127.0.0.1:9222            # Outreach Chrome CDP endpoint (user unit outreach-chrome.service)
+
+# Owner profile & Notion references
+owner_name: Your Name
+google_account: you@example.com
+facts_block_id: 00000000000000000000000000000000   # Notion block ID containing background facts
+data_source: 00000000-0000-0000-0000-000000000000  # Notion Outreach data source ID
+target_region: Remote
+pitch: >-
+  Software / AI engineer open to full-time roles, who also builds automation
+  workflows, scrapers, and AI agents.
+
+# ChatGPT fallback engine settings
+project_url: https://chatgpt.com/g/g-p-YOUR_PROJECT_ID/project
+plugin_name: Outreach Agent
+thinking: Extra High
+run_minutes: 40
+max_nudges: 1                         # at most one "continue" nudge per run
+chatgpt_prompt_file: prompts/prompt-chatgpt.md
+
+# Daily per-channel quotas
+limits:
+  linkedin_invites: 0
+  linkedin_messages: 0
+  reddit_messages: 10
+  emails: 40
+
+# Email delivery settings
+email_via: chatgpt                    # chatgpt = sent via Gmail in Chrome; smtp = sent by outreach.py (requires app password)
+email_from: "Your Name <you@example.com>"
+email_password_file: ~/outreach/state/gmail-app-password
+
+# Default engine & runtime guards
+engine: hermes                        # default engine: hermes; chatgpt is the fallback
+usage_stop_percent: 95                # hermes engine: pause while any usage window is at/above this, resume after reset
+idle_tab_minutes: 30                  # "clean" closes tabs whose URL has not changed for this long
+
+hermes:
+  bin: ~/.local/bin/hermes
+  home: ~/.hermes/profiles/outreach
+  provider: anthropic
+  model: claude-sonnet-5-5
+  reasoning: high
+  toolsets: browser,terminal,web
+  run_minutes: 55
+  prompt_file: prompts/prompt-hermes.md
