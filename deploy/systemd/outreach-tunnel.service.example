@@ -1,0 +1,11 @@
+[Unit]
+Description=Outreach MCP tunnel client (bridges MCP server to external chat client)
+After=outreach-chrome.service
+
+[Service]
+ExecStart=%h/.local/bin/tunnel-client run --profile outreach
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

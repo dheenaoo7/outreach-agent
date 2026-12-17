@@ -1,0 +1,14 @@
+[Unit]
+Description=Outreach Chrome (dedicated browser profile, CDP 9222)
+After=graphical-session.target
+
+[Service]
+Type=simple
+Environment=DISPLAY=:20
+Environment=XAUTHORITY=%h/.Xauthority
+ExecStart=/usr/bin/google-chrome --user-data-dir=%h/outreach/browser-profile --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --no-first-run about:blank
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
