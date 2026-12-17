@@ -1,0 +1,10 @@
+# Optional drop-in (~/.config/systemd/user/outreach-chrome.service.d/10-boot.conf)
+# Wait for a headless remote display (e.g. :20) at boot instead of graphical-session.target.
+[Unit]
+After=default.target
+
+[Service]
+ExecStartPre=/bin/sh -c "for i in $(seq 180); do [ -S /tmp/.X11-unix/X20 ] && exit 0; sleep 1; done; exit 1"
+
+[Install]
+WantedBy=default.target

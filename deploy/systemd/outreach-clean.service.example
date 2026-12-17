@@ -1,0 +1,6 @@
+[Unit]
+Description=Outreach: close idle Chrome tabs
+
+[Service]
+Type=oneshot
+ExecStart=%h/outreach/outreach.py clean

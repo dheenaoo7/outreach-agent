@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pyyaml pytest
+      - name: Run PII and secret hygiene check
+        run: python scripts/check_pii.py
+      - name: Byte-compile Python sources
+        run: python -m py_compile notion.py outreach.py pw.py bridge/server.py scripts/check_pii.py
+      - name: Run unit tests
+        run: pytest -v
